@@ -6,6 +6,18 @@
 .growx{animation-name:growx;transform-box:fill-box;transform-origin:0 50%}
 .pop{animation-name:pop;transform-box:fill-box;transform-origin:50% 50%}
 .draw{animation-name:draw;animation-duration:1.2s;stroke-dasharray:415}
+.float{animation:float 4s ease-in-out infinite alternate}
+.shadow{animation:shadow 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.skew{animation:skew 3s cubic-bezier(.37,0,.63,1) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.narrow{animation:narrow 1.5s cubic-bezier(.37,0,.63,1) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.par{animation:par 3s cubic-bezier(.37,0,.63,1) infinite alternate}
+.par2{animation:par2 3s cubic-bezier(.37,0,.63,1) infinite alternate}
+@keyframes float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes shadow{from{transform:scaleX(1.08);opacity:.4}to{transform:scaleX(.9);opacity:.25}}
+@keyframes skew{from{transform:skewY(-3.5deg)}to{transform:skewY(3.5deg)}}
+@keyframes narrow{from{transform:scaleX(.93)}to{transform:scaleX(1)}}
+@keyframes par{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes par2{from{transform:translateX(7px)}to{transform:translateX(-7px)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes grow{from{transform:scaleY(0)}}
@@ -13,7 +25,7 @@
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 @keyframes draw{from{stroke-dashoffset:415}}
 @media (prefers-reduced-motion:reduce){
-.a{animation:none!important}
+.a,.float,.shadow,.skew,.narrow,.par,.par2{animation:none!important}
 .smil{display:none}
 }
-</style><defs><clipPath id="clip"><rect width="260" height="100" rx="18"/></clipPath><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8B57" stop-opacity=".22"/><stop offset="1" stop-color="#2E8B57" stop-opacity="0"/></linearGradient></defs><rect x=".5" y=".5" width="259" height="99" rx="18" fill="#101c16" stroke="#1f3a2d"/><g clip-path="url(#clip)"><rect x="0" y="0" width="260" height="100" fill="url(#tg)" class="a fade" style="animation-delay:1.00s"/><rect x="0" y="0" width="5" height="100" fill="#2E8B57" class="a grow" style="animation-delay:1.05s"/><text x="26.0" y="46" font-size="20" font-weight="700" fill="#5fd68e" text-anchor="start" class="a rise" style="animation-delay:1.10s">LinkedIn</text><text x="26.0" y="72" font-size="12" font-weight="400" fill="#8aa596" text-anchor="start" class="a rise" style="animation-delay:1.20s">Jayesh Borkar</text><path d="M222 30 L238 14 M226 14 H238 V26" fill="none" stroke="#2E8B57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="a pop" style="animation-delay:1.25s"/></g></svg>
+</style><defs><clipPath id="clip"><rect width="260" height="100" rx="18"/></clipPath><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8102e" stop-opacity=".22"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></linearGradient></defs><rect x=".5" y=".5" width="259" height="99" rx="18" fill="#17171c" stroke="#33292e"/><g clip-path="url(#clip)"><rect x="0" y="0" width="260" height="100" fill="url(#tg)" class="a fade" style="animation-delay:1.00s"/><rect x="0" y="0" width="5" height="100" fill="#c8102e" class="a grow" style="animation-delay:1.05s"/><text x="26.0" y="46" font-size="20" font-weight="700" fill="#e3294a" text-anchor="start" class="a rise" style="animation-delay:1.10s">LinkedIn</text><text x="26.0" y="72" font-size="12" font-weight="400" fill="#a9a3a3" text-anchor="start" class="a rise" style="animation-delay:1.20s">Jayesh Borkar</text><path d="M222 30 L238 14 M226 14 H238 V26" fill="none" stroke="#c8102e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="a pop" style="animation-delay:1.25s"/></g></svg>
