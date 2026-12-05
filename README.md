@@ -13,5 +13,5 @@
 <a href="https://github.com/J14as/pretty_irb"><img src="cards/repo-pretty_irb.svg" alt="pretty_irb: Open-source RubyGem with 1K+ downloads that adds syntax highlighting and cleaner pretty-printed output to the IRB console." width="100%"></a><br>
 <a href="https://github.com/J14as/krishnAI"><img src="cards/repo-krishnai.svg" alt="KrishnAI: AI student guidance platform on Flask, Groq and LLaMA 3.1: a Krishna-inspired chatbot, daily Gita shlokas, reflection journal and dashboard." width="100%"></a><br>
 <a href="https://github.com/J14as/digital-visiting-card"><img src="cards/repo-digital-visiting-card.svg" alt="Digital Visiting Card SaaS: Multi-tenant Rails 8.1 SaaS for digital visiting cards: live preview, dynamic QR codes linked to vCard profiles and print-ready PDF export." width="100%"></a><br>
-<img src="cards/graph.svg" alt="Contribution graph: 61 contributions in the last year." width="100%">
+<img src="cards/graph.svg" alt="Contribution graph: 62 contributions in the last year." width="100%">
 </div>
