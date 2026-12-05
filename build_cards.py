@@ -9,7 +9,7 @@
 Inputs (refreshed daily by .github/workflows/cards.yml):
     data/contributions.json   {"days": [{"date": "2026-01-31", "count": 4}, ...]}
     data/repos.json           [{"name", "description", "language", "stars", "forks", "url"}]
-Optional: assets/portrait.jpg|png|webp  ->  shown in the hero.
+Optional: assets/portrait.jpg|png|webp  ->  shown as a tilting 3D card in the hero.
 
 Needs: pip install fonttools
 Everything is self-contained SVG: inline <style> with CSS keyframes, SMIL <animate>,
@@ -37,34 +37,38 @@ OUT = ROOT / ("cards-static" if STATIC else "cards")
 # --------------------------------------------------------------------------- config
 USERNAME = "J14as"
 NAME = "Jayesh Borkar"
-TITLE = "Ruby on Rails Maestro | Full Stack Innovator"
-ABOUT = "Ruby developer from India building elegant, scalable web apps."
+TITLE = "Ruby on Rails Developer | AI Engineer"
+ABOUT = "Rails developer building scalable apps and AI products."
 PORTRAIT = "assets/portrait.jpg"  # optional; .png / .webp also work (put the file there)
 
 # (label, shown text, url)
 LINKS = [
     ("LinkedIn", "Jayesh Borkar", "https://www.linkedin.com/in/jayesh-borkar-08657a21b/"),
     ("Email", "jayeshborkar5868@gmail.com", "mailto:jayeshborkar5868@gmail.com"),
-    ("GitHub", f"github.com/{USERNAME}", f"https://github.com/{USERNAME}"),
+    ("RubyGems", "pretty_irb  1K+ downloads", "https://rubygems.org/gems/pretty_irb"),
 ]
 
 # One card each. `repo` must match the repository name; stars/forks come from data/repos.json.
 FEATURED = [
-    {"repo": "ecommerce-platform", "title": "E-commerce Platform", "lang": "Ruby",
-     "about": "Online marketplace on Rails: auth, product search and filtering, cart and "
-              "checkout, order management and payment gateways."},
-    {"repo": "realtime-chat", "title": "Real-time Chat", "lang": "Ruby",
-     "about": "Instant messaging over WebSockets and Rails with live presence, message "
-              "history and search, responsive on every device."},
-    {"repo": "weather-forecast", "title": "Weather Forecast", "lang": "JavaScript",
-     "about": "Location-based forecasts with interactive maps and charts, daily and weekly "
-              "views and severe weather alerts."},
+    {"repo": "pretty_irb", "title": "pretty_irb", "lang": "Ruby",
+     "about": "Open-source RubyGem with 1K+ downloads that adds syntax highlighting and "
+              "cleaner pretty-printed output to the IRB console."},
+    {"repo": "krishnai", "title": "KrishnAI", "lang": "Python",
+     "about": "AI student guidance platform on Flask, Groq and LLaMA 3.1: a Krishna-inspired "
+              "chatbot, daily Gita shlokas, reflection journal and dashboard."},
+    {"repo": "digital-visiting-card", "title": "Digital Visiting Card SaaS", "lang": "Ruby",
+     "about": "Multi-tenant Rails 8.1 SaaS for digital visiting cards: live preview, dynamic QR "
+              "codes linked to vCard profiles and print-ready PDF export."},
 ]
 
-# Palette comes from the current README: sea green from the typing banner, Rails red from the badge.
-# Swap in your site's colours here; everything else derives from these.
-P = dict(bg="#0b1410", surface="#101c16", border="#1f3a2d", text="#e8f3ec", muted="#8aa596",
-         brand="#2E8B57", bright="#5fd68e", ruby="#CC342D", empty="#17261e")
+# Headline numbers from the resume (shown on the ivory strip).
+STATS = [("100K+", "records processed\ndaily via Sidekiq"), ("12%→<1%", "failed CRM lead\nsyncs"),
+         ("62%→88%", "RSpec coverage on\nLabcorp platform"), ("~40%", "fewer P1 incidents\nquarter over quarter")]
+
+# Palette sampled from the resume PDF: charcoal header, ruby red, ivory stat strip.
+P = dict(bg="#0d1117", surface="#17171c", border="#33292e", text="#f7f2ea", muted="#a9a3a3",
+         brand="#c8102e", bright="#e3294a", deep="#6e0919", ivory="#f7f2ea", ink="#17171c",
+         ruby="#c8102e", empty="#28242b")
 FONT_STACK = "'Fira Code SubsetFC','Fira Code',ui-monospace,Menlo,Consolas,monospace"
 FONT_URL = ("https://raw.githubusercontent.com/google/fonts/main/ofl/firacode/"
             "FiraCode%5Bwght%5D.ttf")
@@ -149,6 +153,18 @@ ANIM_CSS = """
 .growx{animation-name:growx;transform-box:fill-box;transform-origin:0 50%}
 .pop{animation-name:pop;transform-box:fill-box;transform-origin:50% 50%}
 .draw{animation-name:draw;animation-duration:1.2s;stroke-dasharray:415}
+.float{animation:float 4s ease-in-out infinite alternate}
+.shadow{animation:shadow 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.skew{animation:skew 3s cubic-bezier(.37,0,.63,1) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.narrow{animation:narrow 1.5s cubic-bezier(.37,0,.63,1) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.par{animation:par 3s cubic-bezier(.37,0,.63,1) infinite alternate}
+.par2{animation:par2 3s cubic-bezier(.37,0,.63,1) infinite alternate}
+@keyframes float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes shadow{from{transform:scaleX(1.08);opacity:.4}to{transform:scaleX(.9);opacity:.25}}
+@keyframes skew{from{transform:skewY(-3.5deg)}to{transform:skewY(3.5deg)}}
+@keyframes narrow{from{transform:scaleX(.93)}to{transform:scaleX(1)}}
+@keyframes par{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes par2{from{transform:translateX(7px)}to{transform:translateX(-7px)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes grow{from{transform:scaleY(0)}}
@@ -156,14 +172,15 @@ ANIM_CSS = """
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 @keyframes draw{from{stroke-dashoffset:415}}
 @media (prefers-reduced-motion:reduce){
-.a{animation:none!important}
+.a,.float,.shadow,.skew,.narrow,.par,.par2{animation:none!important}
 .smil{display:none}
 }
 """
 
 
 class Card:
-    def __init__(self, name, w, h, base, label):
+    def __init__(self, name, w, h, base, label, surface=None):
+        self.surface = surface or P["surface"]
         self.name, self.w, self.h, self.base, self.label = name, w, h, base, label
         self.body, self.defs = [], []
         self.chars = set(" 0123456789")
@@ -204,7 +221,7 @@ class Card:
             f"<title>{esc(self.label)}</title><style>{css}</style>"
             f'<defs><clipPath id="clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>'
             f'{"".join(self.defs)}</defs>'
-            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="{P["surface"]}" '
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="{self.surface}" '
             f'stroke="{P["border"]}"/>'
             f'<g clip-path="url(#clip)">{"".join(self.body)}</g></svg>')
 
@@ -248,36 +265,32 @@ def compute_stats(days):
 
 
 # --------------------------------------------------------------------------- cards
+def gem(cx, cy, w):
+    """Faceted ruby, same shape as the one in the resume header."""
+    A, B, C, D = (-.5, -.2), (-.28, -.5), (.28, -.5), (.5, -.2)
+    G1, G2, E = (-.17, -.2), (.17, -.2), (0, .5)
+    facets = [([A, B, G1], "#b3122d"), ([B, C, G2, G1], P["bright"]), ([C, D, G2], "#a50f28"),
+              ([A, G1, E], "#8e0b22"), ([G1, G2, E], P["brand"]), ([G2, D, E], P["deep"])]
+    return "".join('<polygon points="' + " ".join(f"{cx + x * w:.1f},{cy + y * w:.1f}" for x, y in pts)
+                   + f'" fill="{col}"/>' for pts, col in facets)
+
+
 def hero(base):
     c = Card("hero", 800, 240, base, f"{NAME}, {TITLE}. {ABOUT}")
     c.defs.append(
-        f'<radialGradient id="glow" cx="12%" cy="0%" r="75%"><stop offset="0" stop-color="{P["brand"]}" '
-        f'stop-opacity=".38"/><stop offset="1" stop-color="{P["brand"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="glow" cx="86%" cy="45%" r="55%"><stop offset="0" stop-color="{P["brand"]}" '
+        f'stop-opacity=".35"/><stop offset="1" stop-color="{P["brand"]}" stop-opacity="0"/></radialGradient>'
         f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
         f'<circle cx="2" cy="2" r="1.2" fill="{P["border"]}"/></pattern>')
     c.el("rect", 'width="800" height="240" fill="url(#dots)" opacity=".7"', "fade", 0)
     c.el("rect", 'width="800" height="240" fill="url(#glow)"', "fade", 0.1)
+    c.el("rect", f'x="0" y="236" width="800" height="4" fill="{P["brand"]}"', "growx", 0)  # resume's red rule
 
-    pf = ROOT / PORTRAIT
     x = 48
-    if pf.exists():
-        mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
-                ".webp": "image/webp"}[pf.suffix.lower()]
-        b64 = base64.b64encode(pf.read_bytes()).decode()
-        cx, cy, r = 112, 120, 66
-        c.defs.append(f'<clipPath id="pc"><circle cx="{cx}" cy="{cy}" r="{r - 3}"/></clipPath>')
-        c.el("image", f'x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" '
-             f'preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)" '
-             f'href="data:{mime};base64,{b64}"', "pop", 0.1)
-        c.el("circle", f'cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{P["brand"]}" '
-             f'stroke-width="3" transform="rotate(-90 {cx} {cy})"', "draw", 0.1)
-        x = 206
-
     c.text(x, 84, "$ whoami", 15, fill=P["brand"], d=0.2)
     c.text(x, 134, NAME, 46, True, d=0.45)
     c.text(x, 164, TITLE, 16, fill=P["muted"], d=0.7)
     c.text(x, 202, ABOUT, 14, fill=P["bright"], d=0.95)
-
     cur_x = x + cw(ABOUT, 14) + 5
     if STATIC:
         c.body.append(f'<rect x="{cur_x:.1f}" y="190" width="8" height="15" fill="{P["bright"]}"/>')
@@ -286,12 +299,51 @@ def hero(base):
                f'fill="{P["bright"]}" opacity="0"><animate attributeName="opacity" '
                f'values="1;0;1" keyTimes="0;.5;1" dur="1.1s" begin="{base + 1.6:.2f}s" '
                f'repeatCount="indefinite"/></rect>')
-        # slow diagonal shimmer, rests 60% of each 9 s loop
-        c.smil(f'<rect class="smil" x="-120" y="-30" width="70" height="320" fill="#fff" '
-               f'opacity=".045" transform="skewX(-20)"><animate attributeName="x" '
-               f'values="-120;-120;950" keyTimes="0;.6;1" dur="9s" begin="{base + 2.0:.2f}s" '
-               f'repeatCount="indefinite"/></rect>')
+
+    pf = ROOT / PORTRAIT
+    if pf.exists():
+        portrait_3d(c, pf, 690, 118)
+    else:
+        c.el("g", "", "pop", 0.4, gem(690, 120, 110))
     return c
+
+
+def portrait_3d(c, pf, cx, cy, pw=128, ph=164):
+    """Fake 3D turntable using only 2D SVG: the photo skews and narrows like a card swinging
+    on its vertical axis, back plates and a gem drift the other way for parallax, a glare
+    sweeps across, and the whole stack floats over a breathing shadow. CSS 3D transforms
+    are not reliable on SVG elements inside <img>, so this is the portable version."""
+    mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+            ".webp": "image/webp"}[pf.suffix.lower()]
+    b64 = base64.b64encode(pf.read_bytes()).decode()
+    x0, y0 = cx - pw / 2, cy - ph / 2
+    loop = lambda cls, d=1.2: "" if STATIC else f' class="{cls}" style="animation-delay:{c.base + d:.2f}s"'
+    c.defs.append(
+        f'<clipPath id="pc"><rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" rx="14"/></clipPath>'
+        f'<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" '
+        f'stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
+        f'<linearGradient id="glare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" '
+        f'stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/>'
+        f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    glare = "" if STATIC else (
+        f'<rect class="smil" x="{x0 - 60}" y="{y0 - 20}" width="36" height="{ph + 40}" fill="url(#glare)" '
+        f'transform="skewX(-14)"><animate attributeName="x" values="{x0 - 70};{x0 - 70};{x0 + pw + 40}" '
+        f'keyTimes="0;.55;1" dur="5s" begin="{c.base + 1.6:.2f}s" repeatCount="indefinite"/></rect>')
+    inner = (
+        f'<ellipse cx="{cx}" cy="{y0 + ph + 24}" rx="50" ry="6" fill="#000" opacity=".35"{loop("shadow")}/>'
+        f'<g{loop("float")}>'
+        f'<g{loop("par")}><rect x="{x0 + 13}" y="{y0 + 13}" width="{pw}" height="{ph}" rx="14" fill="{P["deep"]}"/>'
+        f'<rect x="{x0 - 11}" y="{y0 - 9}" width="{pw}" height="{ph}" rx="14" fill="none" '
+        f'stroke="{P["ivory"]}" stroke-opacity=".35" stroke-width="1.5"/></g>'
+        f'<g{loop("skew")}><g{loop("narrow")}>'
+        f'<image x="{x0}" y="{y0}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" '
+        f'clip-path="url(#pc)" href="data:{mime};base64,{b64}"/>'
+        f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" rx="14" fill="url(#shade)"/>'
+        f'<g clip-path="url(#pc)">{glare}</g>'
+        f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" rx="14" fill="none" stroke="{P["ivory"]}" '
+        f'stroke-width="2"/></g></g>'
+        f'<g{loop("par2")}>{gem(x0 + pw + 4, y0 + 6, 38)}</g></g>')
+    c.el("g", "", "rise", 0.35, inner)
 
 
 def tile(i, label, shown, base):
@@ -305,6 +357,21 @@ def tile(i, label, shown, base):
     c.text(26, 72, shown, 12, fill=P["muted"], d=0.2)
     c.el("path", f'd="M222 30 L238 14 M226 14 H238 V26" fill="none" stroke="{P["brand"]}" '
          f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"', "pop", 0.25)
+    return c
+
+
+def stats_card(base):
+    label = "Highlights: " + "; ".join(f"{v} {l.replace(chr(10), ' ')}" for v, l in STATS)
+    c = Card("stats", 800, 104, base, label, surface=P["ivory"])
+    colw = 800 / len(STATS)
+    for i, (val, lab) in enumerate(STATS):
+        mx = colw * i + colw / 2
+        d = i * 0.12
+        if i:
+            c.el("line", f'x1="{colw * i:.1f}" x2="{colw * i:.1f}" y1="22" y2="82" stroke="#d9cfc0"', "fade", d)
+        c.text(mx, 52, val, 28, True, P["brand"], "middle", "pop", d)
+        for j, line in enumerate(lab.split("\n")):
+            c.text(mx, 72 + j * 14, line, 11, fill="#6a6366", anchor="middle", d=d + 0.15)
     return c
 
 
@@ -450,14 +517,14 @@ def graph(st, base):
 
 # --------------------------------------------------------------------------- readme
 def layout(prefix, cards):
-    hero_c, tiles, chart_c, repos, graph_c = cards
+    hero_c, tiles, stats_c, chart_c, repos, graph_c = cards
     link = lambda href, img: f'<a href="{esc(href)}">{img}</a>'
     im = lambda c, extra="": (f'<img src="{prefix}{c.name}.svg" alt="{esc(c.label)}" '
                               f'width="100%"{extra}>')
     parts = ['<div align="center">', im(hero_c), "<br>"]
     for c, (_, _, url) in zip(tiles, LINKS):
         parts.append(link(url, f'<img src="{prefix}{c.name}.svg" alt="{esc(c.label)}" width="32.5%">'))
-    parts += ["<br>", im(chart_c), "<br>"]
+    parts += ["<br>", im(stats_c), "<br>", im(chart_c), "<br>"]
     parts += [link(c.url, im(c)) + "<br>" for c in repos]
     parts += [im(graph_c), "</div>"]
     return "\n".join(parts) + "\n"
@@ -468,10 +535,11 @@ def main():
     meta = load_repos()
     hero_c = hero(0.0)
     tiles = [tile(i, lab, shown, 1.0 + i * 0.12) for i, (lab, shown, _) in enumerate(LINKS)]
-    chart_c = chart(st, 1.5)
-    repos = [repo_card(cfg, meta, 2.5 + i * 0.3) for i, cfg in enumerate(FEATURED)]
-    graph_c = graph(st, 2.8 + 0.3 * len(repos))
-    flat = [hero_c, *tiles, chart_c, *repos, graph_c]
+    stats_c = stats_card(1.5)
+    chart_c = chart(st, 2.0)
+    repos = [repo_card(cfg, meta, 3.0 + i * 0.3) for i, cfg in enumerate(FEATURED)]
+    graph_c = graph(st, 3.3 + 0.3 * len(repos))
+    flat = [hero_c, *tiles, stats_c, chart_c, *repos, graph_c]
 
     OUT.mkdir(parents=True, exist_ok=True)
     for c in flat:
@@ -479,7 +547,7 @@ def main():
         (OUT / f"{c.name}.svg").write_text(svg, encoding="utf-8")
         print(f"{c.name + '.svg':34s}{len(svg) / 1024:6.1f} KB")
 
-    cards = (hero_c, tiles, chart_c, repos, graph_c)
+    cards = (hero_c, tiles, stats_c, chart_c, repos, graph_c)
     if STATIC:
         (OUT / "preview.html").write_text(
             '<!doctype html><meta charset="utf-8"><body style="background:#0d1117;margin:0">'
