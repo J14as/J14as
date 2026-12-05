@@ -1,0 +1,62 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build_cards.py, assets/**]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      OWNER: ${{ github.repository_owner }}
+      # Add a PROFILE_TOKEN secret (read:user) to include private contributions.
+      GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh contribution and repo data
+        run: |
+          mkdir -p data
+          gh api graphql -f login="$OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' \
+          | jq '{login: "'"$OWNER"'",
+                 days: [.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[]
+                        | {date, count: .contributionCount}]}' > data/contributions.json
+          gh api "users/$OWNER/repos?per_page=100&type=owner" \
+            --jq '[.[] | {name, description, language, stars: .stargazers_count, forks: .forks_count, url: .html_url}]' \
+            > data/repos.json
+
+      - name: Render cards
+        run: |
+          pip install fonttools
+          python build_cards.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data cards README.md
+          git diff --cached --quiet || { git commit -m "chore: refresh profile cards"; git push; }
