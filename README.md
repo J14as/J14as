@@ -8,7 +8,7 @@
 <br>
 <img src="cards/stats.svg" alt="Highlights: 100K+ records processed daily via Sidekiq; 12%→&lt;1% failed CRM lead syncs; 62%→88% RSpec coverage on Labcorp platform; ~40% fewer P1 incidents quarter over quarter" width="100%">
 <br>
-<img src="cards/chart.svg" alt="Contributions per month. Current streak 2 days, 19 active days, busiest day 10 contributions on Oct 11, 2026." width="100%">
+<img src="cards/chart.svg" alt="Contributions per month. Current streak 0 days, 19 active days, busiest day 10 contributions on Oct 11, 2026." width="100%">
 <br>
 <a href="https://github.com/J14as/pretty_irb"><img src="cards/repo-pretty_irb.svg" alt="pretty_irb: Open-source RubyGem with 1K+ downloads that adds syntax highlighting and cleaner pretty-printed output to the IRB console." width="100%"></a><br>
 <a href="https://github.com/J14as/krishnAI"><img src="cards/repo-krishnai.svg" alt="KrishnAI: AI student guidance platform on Flask, Groq and LLaMA 3.1: a Krishna-inspired chatbot, daily Gita shlokas, reflection journal and dashboard." width="100%"></a><br>
